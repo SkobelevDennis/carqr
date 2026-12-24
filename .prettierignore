@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+
+# Lock-файлы генерируются npm
+package-lock.json
+
+# Исходные документы (не форматируем, чтобы не менять таблицы и SQL-схему)
+WORK_PLAN.md
+backend_frontend_spec.md
+*.sql

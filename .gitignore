@@ -1,0 +1,30 @@
+# Зависимости
+node_modules/
+
+# Сборка
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Окружение и секреты
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Логи
+*.log
+logs/
+npm-debug.log*
+
+# IDE / ОС
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Временные файлы
+tmp/
+.tmp/

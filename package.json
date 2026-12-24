@@ -1,0 +1,46 @@
+{
+  "name": "carqr-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Сервис QR-табличек для связи с водителем: монорепозиторий (backend + frontend)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "docker compose up --build",
+    "dev:detached": "docker compose up --build -d",
+    "dev:down": "docker compose down",
+    "dev:logs": "docker compose logs -f",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "npm --prefix backend run start",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm --prefix backend run test && npm --prefix frontend run test",
+    "test:integration": "npm --prefix backend run test:integration",
+    "test:e2e": "npm --prefix backend run test:e2e",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "db:rollback": "npm --prefix backend run db:rollback",
+    "db:reset": "npm --prefix backend run db:reset --",
+    "db:seed": "npm --prefix backend run db:seed --",
+    "db:verify": "npm --prefix backend run db:verify --",
+    "qr:print": "npm --prefix backend run qr:print --",
+    "health": "curl -fsS http://localhost:3000/health"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.2",
+    "typescript-eslint": "^8.46.4"
+  }
+}

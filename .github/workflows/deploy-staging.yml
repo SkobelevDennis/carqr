@@ -1,0 +1,82 @@
+name: Deploy staging
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Обновление staging по SSH
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push')
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проверить наличие секретов staging
+        env:
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_USER: ${{ secrets.STAGING_USER }}
+          STAGING_SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          STAGING_PATH: ${{ secrets.STAGING_PATH }}
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+        run: |
+          for name in STAGING_HOST STAGING_USER STAGING_SSH_KEY STAGING_PATH STAGING_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Не задан секрет/переменная ${name} в environment staging"
+              exit 1
+            fi
+          done
+
+      - name: Настроить SSH
+        env:
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_USER: ${{ secrets.STAGING_USER }}
+          STAGING_SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$STAGING_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$STAGING_HOST" >> ~/.ssh/known_hosts
+
+      - name: Обновить код, пересобрать и проверить staging
+        env:
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_USER: ${{ secrets.STAGING_USER }}
+          STAGING_PATH: ${{ secrets.STAGING_PATH }}
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+        run: |
+          ssh "$STAGING_USER@$STAGING_HOST" bash -s -- "$STAGING_PATH" <<'REMOTE'
+          set -euo pipefail
+          STAGING_PATH="$1"
+          cd "$STAGING_PATH"
+          git fetch --prune origin main
+          git checkout main
+          git reset --hard origin/main
+          docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+          docker compose -f docker-compose.prod.yml --env-file .env.production ps
+          REMOTE
+
+      - name: Smoke-проверка staging
+        env:
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+        run: |
+          chmod +x deploy/smoke-test.sh
+          ./deploy/smoke-test.sh "$STAGING_URL"
+
+      - name: Уведомить об ошибке деплоя
+        if: failure()
+        env:
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+        run: |
+          echo "Деплой staging не удался ($STAGING_URL). Проверьте логи workflow и сервера: docker compose -f docker-compose.prod.yml logs backend caddy."

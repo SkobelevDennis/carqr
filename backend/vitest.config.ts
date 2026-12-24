@@ -1,0 +1,37 @@
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.ts'],
+    exclude: ['**/node_modules/**', '**/dist/**', 'src/__tests__/integration/**'],
+    env: {
+      NODE_ENV: 'test',
+      LOG_LEVEL: 'silent',
+      JWT_SECRET: 'test-jwt-secret-0123456789abcdef',
+      JWT_EXPIRES_IN: '7d',
+      TELEGRAM_BOT_TOKEN: 'test-telegram-token',
+      TELEGRAM_BOT_USERNAME: 'test_bot',
+      TELEGRAM_WEBHOOK_SECRET: 'test-telegram-webhook-secret',
+      TELEGRAM_API_BASE: 'http://telegram.test',
+      VK_GROUP_TOKEN: 'test-vk-token',
+      VK_BOT_USERNAME: 'test_vk_community',
+      VK_WEBHOOK_SECRET: 'test-vk-webhook-secret',
+      VK_CONFIRMATION_CODE: 'test-confirmation-code',
+      VK_API_BASE: 'http://vk.test/method',
+      MAX_BOT_TOKEN: 'test-max-token',
+      MAX_BOT_USERNAME: 'test_max_bot',
+      MAX_WEBHOOK_SECRET: 'test-max-webhook-secret',
+      MAX_API_BASE: 'http://max.test',
+      SMARTCAPTCHA_SERVER_KEY: 'test-smartcaptcha-server-key',
+      SMARTCAPTCHA_API_BASE: 'http://captcha.test',
+      PAYMENT_PROVIDER: 'yookassa',
+      PAYMENT_SHOP_ID: 'test-shop-id',
+      PAYMENT_SECRET_KEY: 'test-payment-secret',
+      PAYMENT_WEBHOOK_SECRET: 'test-payment-webhook-secret',
+      PAYMENT_API_BASE: 'http://payments.test',
+      PAYMENT_RETURN_URL: 'http://frontend.test/billing/success',
+      SUBSCRIPTION_PRICE_RUB: '990',
+    },
+  },
+});

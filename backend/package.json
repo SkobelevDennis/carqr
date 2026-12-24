@@ -1,0 +1,59 @@
+{
+  "name": "carqr-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API сервиса QR-табличек (Node.js + Express + PostgreSQL + Redis)",
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "node --env-file-if-exists=../.env ./node_modules/vitest/vitest.mjs run --config vitest.integration.config.ts",
+    "test:e2e": "node --env-file-if-exists=../.env ./node_modules/vitest/vitest.mjs run --config vitest.integration.config.ts src/__tests__/integration/e2e.test.ts",
+    "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=../.env ./node_modules/node-pg-migrate/bin/node-pg-migrate.js up -m ../db/migrations",
+    "db:rollback": "node --env-file-if-exists=.env --env-file-if-exists=../.env ./node_modules/node-pg-migrate/bin/node-pg-migrate.js down -m ../db/migrations",
+    "db:create": "node --env-file-if-exists=.env --env-file-if-exists=../.env ./node_modules/node-pg-migrate/bin/node-pg-migrate.js create -m ../db/migrations",
+    "db:reset": "tsx src/scripts/db-reset.ts",
+    "db:seed": "tsx src/scripts/seed-qr.ts",
+    "db:verify": "tsx src/scripts/verify-schema.ts",
+    "qr:print": "tsx src/scripts/print-qr.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "ioredis": "^6.2.0",
+    "jose": "^6.3.1",
+    "multer": "^2.5.0",
+    "node-pg-migrate": "^9.0.1",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.20.8",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/supertest": "^7.2.1",
+    "pino-pretty": "^13.2.0",
+    "supertest": "^7.3.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
