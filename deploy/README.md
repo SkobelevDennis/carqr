@@ -61,7 +61,7 @@
 | `STAGING_PATH`    | путь к репозиторию на сервере (например `/opt/carqr-staging`) |
 | `STAGING_URL`     | публичный URL стенда (например `https://staging.domain.ru`)   |
 
-На staging-сервере нужны свой `.env.staging` (или `.env.production` в `STAGING_PATH` с отдельными БД/доменом/секретами) и DNS для staging-домена.
+На staging-сервере нужны свой `.env.staging` (или `.env.production` в `STAGING_PATH` с отдельными БД/доменом/секретами) и DNS для staging-домена. Пока секреты не заданы, workflow `Deploy staging` завершается успешно и пропускает деплой с уведомлением `Staging не настроен`; после добавления секретов автоматический деплой после зелёного CI включится сам.
 
 ## Откат
 
